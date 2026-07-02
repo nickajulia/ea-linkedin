@@ -1,0 +1,17 @@
+{
+  "name": "electrification-academy",
+  "owner": {
+    "name": "Nick Julia (for Electrification Academy)"
+  },
+  "metadata": {
+    "description": "Electrification Academy internal Claude plugins.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ea-linkedin",
+      "source": "./plugins/ea-linkedin",
+      "description": "Electrification Academy LinkedIn content production. v1 core: drafts posts in Dr. Veronika Wright's voice, drafts vendor announcements, and generates branded images (ugly ad and NEW MEMBER card) with deterministic voice gates. Shared Notion + Drive backend for Veronika and Gold. Scheduled-automation agents and the idea backlog are a later phase."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "ea-linkedin",
+  "displayName": "EA LinkedIn Content",
+  "version": "0.2.0",
+  "description": "Electrification Academy LinkedIn content production. v1 core (implemented): drafts posts in Dr. Veronika Wright's voice, drafts vendor announcements, generates branded images (ugly-ad and NEW MEMBER card), with deterministic voice gates. Shared Notion + Drive backend for Veronika and Gold. Scheduled-automation agents and the idea backlog are a later phase.",
+  "author": {
+    "name": "Nick Julia (consultant) for Electrification Academy"
+  },
+  "license": "Proprietary. Electrification Academy internal use only.",
+  "keywords": ["linkedin", "content", "electrification-academy", "veronika-wright"],
+  "runtime_requirements": {
+    "python": "3.9+ with Pillow (pip install pillow). Used by scripts/generate_image.py for image generation. scripts/voice_check.py needs no third-party packages.",
+    "mcp": ["notion (authenticated to Veronika's EA workspace)", "google-drive (edit access to the shared image folder)"]
+  },
+  "notion_resources": {
+    "content_pieces_db_id": "335b3821-70cc-80a6-91d5-ef820f2b6d88",
+    "content_pieces_db_note": "Lives in Veronika's EA Notion workspace. Each user's Notion connector in Cowork must be authenticated to that workspace.",
+    "content_pieces_schema_confirmed": "2026-07-01",
+    "content_pieces_status_values": ["Idea", "To Draft", "Veronika Review", "To Schedule", "Done"],
+    "content_pieces_key_fields": {
+      "title": "Post Title",
+      "body": "Full Copy",
+      "hook": "Hook",
+      "cta": "CTA",
+      "format": "Format (Post / 1 Image / Images / Carousel / Video Post / ...)",
+      "post_type": "Post Type (Partner Announcement for membership; Ugly Ad / Jeep / Veronika & Data / Infographic / ...)",
+      "channel": "Channel (multi; default LinkedIn)",
+      "author": "EA Author",
+      "vendor": "Vendor",
+      "post_folder": "Post Folder URL (the parent post folder owned by Gold/Veronika; holds their original source photos. The image skill reads this and writes generated output into an EA_generated subfolder inside it. This is the ONLY image-related Notion field the plugin uses.)",
+      "lead_image": "Lead Image (present in the DB but the plugin does NOT write it; images are reached via Post Folder URL)",
+      "priority": "PRIO (HIGH / MEDIUM / LOW)"
+    },
+    "content_pieces_absent_fields": ["Hook candidates", "Lead Image File ID", "Tier", "Experiment", "Topic category", "Source idea", "Platform link"],
+    "idea_backlog_db_id": "not-created-in-v1 (idea engine + backlog are a later phase; posting/membership skip backlog lookups gracefully)",
+    "learnings_db_id": "not-created-in-v1"
+  },
+  "drive_resources": {
+    "shared_root_folder_name": "EA Claude_LinkedIn_Shared",
+    "shared_root_folder_id": "16q9Hs7yHSGXCn-Ukxq9qfnTRt0KzhOU_",
+    "shared_root_folder_note": "Parent image folder provided by Veronika (2026-06-30). Plugin creates one per-post subfolder directly under this folder.",
+    "ea_logos": "Bundled inside the plugin at assets/EA_logo_circle_whitefont.png and assets/EA_logo_circle_blackfont.png. generate_image.py defaults to the bundled white logo, so no logo file ID is required for v1.",
+    "image_naming_convention": "<slot>_<name>_v<version>_<iso8601-compact-utc>.png set by the skill at upload time. Notion Lead Image file ID is source of truth for current version."
+  }
+}
